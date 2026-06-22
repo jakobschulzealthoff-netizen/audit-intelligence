@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beispiel-Demo | Audit Intelligence</title>
+    <link rel="stylesheet" href="styles.css?v=google-ads-live-1">
+  </head>
+  <body>
+    <header class="product-bar">
+      <div>
+        <span class="brand-mark">GA</span>
+        <a class="brand-name" href="index.html">Audit Intelligence</a>
+      </div>
+      <nav aria-label="Produktstatus">
+        <span>DSGVO-Workflow</span>
+        <span>Beispieldaten-Demo</span>
+        <a href="index.html">Website</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Read-only Pilot · Google Ads API</p>
+            <h1>Google Ads Konto-Audit</h1>
+            <p class="subhead">Kontodaten per Google OAuth einlesen oder den Workflow geschützt mit Beispieldaten testen.</p>
+          </div>
+        </header>
+
+        <form id="auditForm" class="audit-form">
+          <div class="demo-banner">
+            <strong>Pilotbetrieb:</strong>
+            Die echte Google-Ads-Verbindung arbeitet ausschließlich lesend. Automatische Änderungen am Anzeigenkonto sind deaktiviert.
+          </div>
+
+          <div class="legal-banner">
+            <strong>Datenschutz zuerst:</strong>
+            Für echte Konten sind OAuth-Freigabe, AVV/DPA, klare Löschfrist und Zugriffsschutz erforderlich. Tokens werden im lokalen Pilot nur flüchtig im Arbeitsspeicher gehalten.
+          </div>
+
+          <section class="workflow-card" aria-label="Audit Workflow">
+            <div class="workflow-intro">
+              <strong>So entsteht der Optimierungsplan</strong>
+              <span>Die Software führt erst Kontext und Kontodaten zusammen. Danach entsteht ein konkretes Zielprofil für das gesamte Google-Ads-Konto.</span>
+            </div>
+            <div class="workflow-strip">
+              <span><strong>1</strong> Kontext</span>
+              <span><strong>2</strong> Beispieldaten laden</span>
+              <span><strong>3</strong> Diagnose</span>
+              <span><strong>4</strong> Zielprofil</span>
+            </div>
+          </section>
+
+          <section class="form-stage">
+            <div class="stage-heading">
+              <span>Schritt 1</span>
+              <div>
+                <h2>Unternehmen verstehen</h2>
+                <p>Hier wird festgelegt, was ein guter Kunde ist. Ohne diesen Kontext kann kein Konto sinnvoll optimiert werden.</p>
+              </div>
+            </div>
+
+            <div class="panel company-panel">
+              <div class="panel-heading">
+                <span class="step">1</span>
+                <div>
+                  <h2>Geschäftsmodell und Zielkunde</h2>
+                  <p>Diese Angaben bestimmen, welche Klicks, Kampagnen und Leads wertvoll sind.</p>
+                </div>
+              </div>
+
+              <label>
+                Website
+                <input id="websiteUrl" type="url" placeholder="https://beispiel.de">
+              </label>
+
+              <div class="inline-actions">
+                <button id="inferContextButton" class="secondary-action" type="button">Kontext schätzen</button>
+                <button id="loadDemoCompanyButton" class="secondary-action" type="button">Demo-Unternehmen laden</button>
+                <span id="websiteHint" class="inline-hint">Lokal aus URL, Branche und Freitext abgeleitet</span>
+              </div>
+
+              <label>
+                Branche
+                <select id="industry">
+                  <option value="local_service">Lokaler Dienstleister</option>
+                  <option value="b2b">B2B / SaaS</option>
+                  <option value="ecommerce">E-Commerce</option>
+                  <option value="health">Gesundheit / Praxis</option>
+                  <option value="craft">Handwerk</option>
+                </select>
+              </label>
+
+              <label>
+                Zielregion
+                <input id="region" type="text" placeholder="z. B. Hamburg + 25 km">
+              </label>
+
+              <label>
+                Angebot und Zielkunde
+                <textarea id="businessContext" rows="5" placeholder="Kurz beschreiben: Was verkauft das Unternehmen, an wen, und was ist ein wertvoller Lead?"></textarea>
+              </label>
+
+              <div class="field-grid">
+                <label>
+                  Monatliches Ads-Budget
+                  <input id="monthlyBudget" type="number" min="0" inputmode="decimal" placeholder="z. B. 2500">
+                </label>
+
+                <label>
+                  Zielwert pro Conversion
+                  <input id="conversionValue" type="number" min="0" inputmode="decimal" placeholder="z. B. 350">
+                </label>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  Primäres Ziel
+                  <select id="businessGoal">
+                    <option value="leads">Mehr qualifizierte Leads</option>
+                    <option value="sales">Mehr Verkäufe</option>
+                    <option value="profit">Profitabilität / ROAS</option>
+                    <option value="local">Lokale Anfragen</option>
+                    <option value="awareness">Reichweite / Bekanntheit</option>
+                  </select>
+                </label>
+
+                <label>
+                  Analysezeitraum
+                  <input id="analysisWindow" type="text" placeholder="z. B. letzte 30 Tage">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-stage">
+            <div class="stage-heading">
+              <span>Schritt 2</span>
+              <div>
+                <h2>Konto- und Leistungsdaten einlesen</h2>
+                <p>Je vollständiger die Daten sind, desto konkreter kann die Software entscheiden, was entfernt, verbessert oder skaliert wird.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <span class="step">2</span>
+                <div>
+                  <h2>Google Ads Datenquelle</h2>
+                  <p>Google-Zugriff sicher per OAuth freigeben und das gewünschte Ads-Konto ausschließlich lesend analysieren.</p>
+                </div>
+              </div>
+
+              <div class="connection-card">
+                <div>
+                  <strong>Google Ads sicher verbinden</strong>
+                  <span id="adsConnectionStatus">Verbindungsstatus wird geprüft. Zugangsdaten werden niemals im Browserformular abgefragt.</span>
+                </div>
+                <div class="inline-actions">
+                  <button id="googleConnectButton" class="primary-mini-action" type="button">Mit Google verbinden</button>
+                  <button id="googleDisconnectButton" class="secondary-action" type="button" hidden>Verbindung trennen</button>
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  Direkt zugängliche Konten
+                  <select id="adsAccessibleCustomers" disabled>
+                    <option value="">Nach OAuth-Verbindung auswählen</option>
+                  </select>
+                </label>
+
+                <label>
+                  Google Ads Kundennummer
+                  <input id="adsCustomerId" type="text" inputmode="numeric" placeholder="123-456-7890">
+                </label>
+
+                <label>
+                  MCC Login-Kundennummer
+                  <input id="adsLoginCustomerId" type="text" inputmode="numeric" placeholder="optional bei Manager-Konto">
+                </label>
+              </div>
+
+              <label>
+                Zugriffsumfang
+                <select id="adsAccessMode">
+                  <option value="read_only">Nur lesen und analysieren</option>
+                  <option value="draft_only">Änderungen nur als Entwurf vorbereiten</option>
+                </select>
+              </label>
+
+              <div id="adsDataCoverage" class="diagnostics-panel">
+                <strong>API-Datenabdeckung</strong>
+                <span>Noch keine Kontodaten gelesen. Nach Freigabe werden Kampagnen, Suchbegriffe, Anzeigen, Conversions, Geräte, Standorte, Uhrzeiten und Zielseiten für die letzten 30 Tage abgerufen.</span>
+                <span>Der aktuelle Pilot verwendet ausschließlich Lesezugriff und verändert keine Google-Ads-Einstellungen.</span>
+              </div>
+
+              <div class="fallback-box">
+                <div>
+                  <strong>CSV-Fallback</strong>
+                  <span>Nur verwenden, wenn kein direkter Kontozugriff möglich ist.</span>
+                </div>
+                <label class="file-drop" for="csvInput">
+                  <input id="csvInput" type="file" accept=".csv,text/csv">
+                  <span>CSV hochladen</span>
+                  <small>Google-Ads-Export als Test- oder Fallback-Datei</small>
+                </label>
+
+                <div class="inline-actions">
+                  <button id="loadSampleCsvButton" class="secondary-action" type="button">Beispieldaten laden</button>
+                  <button id="loadMediumSampleCsvButton" class="secondary-action" type="button">Mittelmäßige Demo laden</button>
+                  <span class="inline-hint">Für Testläufe ohne manuellen Datei-Upload</span>
+                </div>
+              </div>
+
+              <div id="csvStatus" class="csv-status">Keine Demo- oder Fallback-CSV geladen</div>
+              <div id="csvDiagnostics" class="diagnostics-panel">
+                <strong>Importdiagnose</strong>
+                <span>Direkte API-Daten sind bevorzugt. CSV bleibt als Fallback für Tests und manuelle Exporte verfügbar.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-stage">
+            <div class="stage-heading">
+              <span>Schritt 3</span>
+              <div>
+                <h2>Freigabe und Report erzeugen</h2>
+                <p>Kontakt, rechtliche Bestätigung und PDF-Export gehören in den letzten Schritt, kurz bevor der Report erstellt wird.</p>
+              </div>
+            </div>
+
+            <div class="stage-grid">
+              <div class="panel lead-panel">
+                <div class="panel-heading">
+                  <span class="step">3</span>
+                  <div>
+                    <h2>Kontakt für PDF</h2>
+                    <p>Diese Angaben erscheinen später im Report und helfen beim Vertriebsgespräch.</p>
+                  </div>
+                </div>
+
+                <div class="field-grid">
+                  <label>
+                    Name
+                    <input id="leadName" type="text" autocomplete="name" placeholder="Max Mustermann">
+                  </label>
+
+                  <label>
+                    E-Mail
+                    <input id="leadEmail" type="email" autocomplete="email" placeholder="max@firma.de">
+                  </label>
+                </div>
+
+                <label>
+                  Unternehmen
+                  <input id="leadCompany" type="text" autocomplete="organization" placeholder="Muster GmbH">
+                </label>
+              </div>
+
+              <div class="panel legal-panel">
+                <div class="panel-heading">
+                  <span class="step">4</span>
+                  <div>
+                    <h2>Rechtliche Freigabe</h2>
+                    <p>Pflichtangaben für API-Zugriff, KI-Verarbeitung und spätere Kunden-Setups.</p>
+                  </div>
+                </div>
+
+                <div class="legal-copy">
+                  <p>Google-Ads-Kontodaten können personenbezogene Daten und Geschäftsgeheimnisse enthalten. Der Zugriff erfolgt nur nach Google-OAuth-Freigabe und im Pilot ausschließlich lesend. Für produktive Kundendaten sind AVV-Vertrag, TOMs, Löschkonzept und ein belastbares Sitzungs- und Berechtigungskonzept erforderlich.</p>
+                  <p>Dieses Tool ist nicht von Google, Google Ads oder Alphabet autorisiert, gesponsert oder zertifiziert und gibt keine Platzierungs- oder Umsatzgarantie.</p>
+                </div>
+
+                <label class="check-row required">
+                  <input id="privacyConsent" type="checkbox" required>
+                  <span>Ich bestätige, dass ich zur Analyse des verbundenen Google-Ads-Kontos oder der bereitgestellten Testdaten berechtigt bin und die Datenschutzbedingungen akzeptiere.</span>
+                </label>
+
+                <label class="check-row required">
+                  <input id="termsConsent" type="checkbox" required>
+                  <span>Ich akzeptiere, dass echte Kundendaten erst nach produktiver Freigabe mit AVV, Löschkonzept und Google-OAuth-Compliance verarbeitet werden dürfen.</span>
+                </label>
+
+                <div id="consentStatus" class="consent-status">Zustimmung erforderlich</div>
+
+                <nav class="legal-links" aria-label="Rechtliche Dokumente">
+                  <a href="datenschutz.html" target="_blank" rel="noreferrer">Datenschutz</a>
+                  <a href="agb.html" target="_blank" rel="noreferrer">AGB</a>
+                  <a href="avv.html" target="_blank" rel="noreferrer">AVV-Hinweise</a>
+                  <a href="rechtliches-setup.html" target="_blank" rel="noreferrer">Rechtliches Setup</a>
+                </nav>
+              </div>
+            </div>
+          </section>
+
+          <button class="primary-action" type="submit">Beispiel-Audit generieren</button>
+        </form>
+      </section>
+
+      <aside class="report-panel" aria-live="polite">
+        <div class="report-header">
+          <div>
+            <p class="eyebrow">Executive Report</p>
+            <h2 id="reportTitle">Bereit für Analyse</h2>
+          </div>
+          <div class="report-actions">
+            <button id="copyReportButton" class="small-action" type="button">Kopieren</button>
+            <a id="printReportButton" class="small-action" href="druck-report.html" target="_blank" rel="noreferrer">PDF speichern</a>
+          </div>
+        </div>
+
+        <div id="reportOutput" class="report-output">
+          <p>Füge Website-Kontext und optional eine CSV hinzu. Der erste Report erscheint hier.</p>
+        </div>
+
+      </aside>
+    </main>
+
+    <div class="assistant-widget" id="assistantWidget">
+      <section class="assistant-panel" id="assistantPanel" aria-label="Audit Assistant" aria-hidden="true">
+        <div class="assistant-heading">
+          <div>
+            <p class="eyebrow">Audit Assistant</p>
+            <h3>Rückfragen zum Bericht klären</h3>
+          </div>
+          <button id="assistantClose" class="assistant-close" type="button" aria-label="Chat schließen">×</button>
+        </div>
+
+        <div class="assistant-note">Lokal · kontextgebunden · keine Datenübertragung</div>
+
+        <div class="quick-prompts" aria-label="Beispielfragen">
+          <button type="button" data-question="Warum ist mein Score so niedrig?">Score erklären</button>
+          <button type="button" data-question="Welche Maßnahme sollte ich zuerst umsetzen?">Erste Maßnahme</button>
+          <button type="button" data-question="Welche Daten fehlen noch für eine bessere Analyse?">Datenlücken</button>
+          <button type="button" data-question="Wie erkläre ich das der Geschäftsführung?">GF-Summary</button>
+        </div>
+
+        <div id="assistantMessages" class="assistant-messages">
+          <div class="assistant-message assistant">
+            Stellen Sie Rückfragen zum Audit. Antworten werden nur aus dem aktuellen Bericht und den lokal erkannten Daten abgeleitet.
+          </div>
+        </div>
+
+        <form id="assistantForm" class="assistant-form">
+          <input id="assistantQuestion" type="text" placeholder="Frage zum Audit stellen...">
+          <button type="submit">Fragen</button>
+        </form>
+      </section>
+
+      <button id="assistantToggle" class="assistant-toggle" type="button" aria-label="Audit Assistant öffnen" aria-expanded="false">
+        <span class="assistant-toggle-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M4.5 16.8h15" />
+            <path d="M6 15.2l3.6-4 3 2.2 4.8-6" />
+            <path d="M17.8 4.4l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5.5-1.1Z" />
+            <circle cx="9.6" cy="11.2" r="1.1" />
+            <circle cx="12.6" cy="13.4" r="1.1" />
+            <circle cx="17.4" cy="7.4" r="1.1" />
+          </svg>
+        </span>
+        <span class="assistant-toggle-text">Audit Assistant</span>
+      </button>
+    </div>
+
+    <script type="module" src="script.js?v=google-ads-live-1"></script>
+  </body>
+</html>

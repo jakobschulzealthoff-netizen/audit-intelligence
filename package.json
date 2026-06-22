@@ -1,0 +1,15 @@
+{
+  "name": "google-ads-audit-agent-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build-static.mjs",
+    "check": "node --check landing.js && node --check spine-scene.js && node --check script.js && node --check server.mjs && node --check google-ads-api.mjs && node --check trend-analysis.js && node --check quality-engine.js && node --check druck-report.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.184.0"
+  }
+}

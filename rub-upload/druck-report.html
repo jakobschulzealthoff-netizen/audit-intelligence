@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Ads Audit Druckreport</title>
+    <link rel="stylesheet" href="druck-report.css?v=print-link-1">
+  </head>
+  <body>
+    <div class="print-toolbar">
+      <div>
+        <strong>Audit-Druckseite</strong>
+        <span>Als PDF speichern: Drucken öffnen und „Als PDF sichern“ wählen.</span>
+      </div>
+      <div class="print-toolbar-actions">
+        <a id="printButton" class="print-button" href="druck-report.html?print=1">Drucken / PDF speichern</a>
+        <button id="copyPrintUrlButton" class="secondary-print-action" type="button" onclick="handlePrintUrlCopy()">URL kopieren</button>
+      </div>
+      <p id="printStatus" class="print-status" role="status"></p>
+    </div>
+
+    <main id="printReport" class="page">
+      <section class="empty-state">
+        <h1>Kein Audit gefunden</h1>
+        <p>Bitte zuerst in der Haupt-App einen Audit generieren und danach erneut die Druckseite öffnen.</p>
+      </section>
+    </main>
+
+    <script src="druck-report.js?v=print-link-1"></script>
+  </body>
+</html>

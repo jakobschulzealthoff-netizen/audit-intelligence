@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google Ads API Setup | Audit Intelligence</title>
+    <link rel="stylesheet" href="styles.css?v=google-ads-live-1">
+  </head>
+  <body>
+    <main class="legal-page">
+      <p class="eyebrow">Read-only Pilot</p>
+      <h1>Google Ads API einrichten</h1>
+      <p><a href="app.html">Zur Anwendung zurückkehren</a></p>
+      <p>Für echte Kontodaten benötigt der Server einen Google-OAuth-Webclient und einen Google-Ads-Developer-Token. Geheime Werte werden ausschließlich serverseitig gespeichert.</p>
+
+      <section>
+        <h2>1. Google Cloud vorbereiten</h2>
+        <p>Google Ads API aktivieren, OAuth-Zustimmungsbildschirm konfigurieren und einen OAuth-Client vom Typ „Webanwendung“ erstellen.</p>
+      </section>
+      <section>
+        <h2>2. Redirect-URI eintragen</h2>
+        <p><code>http://127.0.0.1:8000/api/google-ads/oauth/callback</code></p>
+        <p>Die URI muss in Google Cloud und in der lokalen Konfiguration exakt übereinstimmen.</p>
+      </section>
+      <section>
+        <h2>3. Developer-Token beantragen</h2>
+        <p>Der Developer-Token wird im API Center eines Google-Ads-Verwaltungskontos beantragt. Der Zugriffslevel bestimmt, ob Test- oder Produktionskonten gelesen werden dürfen.</p>
+      </section>
+      <section>
+        <h2>4. Lokale Variablen setzen</h2>
+        <p><code>.env.example</code> als <code>.env</code> anlegen und Client-ID, Client-Secret sowie Developer-Token eintragen. Die Datei ist von Git ausgeschlossen.</p>
+      </section>
+      <section>
+        <h2>5. Verbinden</h2>
+        <p>Server neu starten, die Anwendung öffnen und „Mit Google verbinden“ auswählen. Der Pilot liest Daten, verändert aber keine Google-Ads-Einstellungen.</p>
+      </section>
+
+      <p><a href="https://developers.google.com/google-ads/api/docs/oauth/overview">Offizielle OAuth-Dokumentation</a> · <a href="https://developers.google.com/google-ads/api/docs/get-started/dev-token">Offizielle Developer-Token-Dokumentation</a></p>
+    </main>
+  </body>
+</html>

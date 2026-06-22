@@ -1,0 +1,16 @@
+{
+  "name": "Audit Intelligence",
+  "short_name": "Audit Intelligence",
+  "description": "Interaktive Produktdemo für strukturierte Google-Ads-Audits.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#edf1ee",
+  "theme_color": "#081819",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

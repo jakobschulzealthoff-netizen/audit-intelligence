@@ -1,0 +1,7 @@
+rub-upload/
+screenshots/
+.git/
+dist/
+server.mjs
+*.log
+.DS_Store
